@@ -66,7 +66,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 <section class="intro wrap">
   <p class="k">Computer science, SRM Institute of Science and Technology · graduating 2027 · Mumbai</p>
   <h1>I build software that people can <em>use today</em>, and I show the numbers.</h1>
-  <p class="lede">Five projects, each live or installable, each aimed at a problem someone in India pays to solve: sellers chasing marketplace payouts, applicants fighting KB limits, engineering teams under the DPDP Act, developers taking AI-suggested packages, and exporters facing the EU's carbon border charge.</p>
+  <p class="lede">Seven projects, each aimed at a problem someone in India pays to solve: sellers chasing marketplace payouts, applicants fighting KB limits, factories overpaying for power, people getting scam texts, engineering teams under the DPDP Act, developers taking AI-suggested packages, and exporters facing the EU's carbon border charge.</p>
   <div class="rule"><span>every number below is from a test or a run in the repo</span><span>no sign-up needed to try any of them</span></div>
 </section>
 
@@ -140,6 +140,34 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         <li><b>12</b>tests, including one that the browser results match the package</li>
       </ul>
       <div class="links"><a class="btn p" href="carbonduty/">Open the calculator</a><a class="btn" href="https://github.com/atharvalovekar/carbonduty">Source</a></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="side"><span class="tag live">Live tool</span><span class="stack">JavaScript · Node test runner · GitHub Pages</span></div>
+    <div>
+      <h3>Wattbill</h3>
+      <p class="what">Rebuilds a Maharashtra factory's or shop's MSEDCL power bill line by line from MERC's March 2026 tariff order, shows where the money goes, and prices each fix: contract demand, power factor, peak-hour shifting and rooftop solar.</p>
+      <ul class="nums">
+        <li><b>₹3,54,798.96</b>MSEDCL's own published HT sample bill, matched to the paisa</li>
+        <li><b>₹8.9 lakh a year</b>saved on that bill without buying anything (20.3%)</li>
+        <li><b>5.4 years</b>payback for a 65 kWp rooftop system, from NASA sunshine data</li>
+      </ul>
+      <div class="links"><a class="btn p" href="wattbill/">Check a bill</a><a class="btn" href="https://github.com/atharvalovekar/wattbill">Source</a></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="side"><span class="tag oss">Open source</span><span class="stack">Python · scikit-learn · JavaScript</span></div>
+    <div>
+      <h3>FraudLens</h3>
+      <p class="what">Checks an SMS for the lures Indian scams use (KYC threats, power cut notices, parcels, reward points, fake jobs) with 24 rules plus a text model trained on 14,589 reported scam messages. Tested on messages it never saw.</p>
+      <ul class="nums">
+        <li><b>92%</b>of unseen scam texts caught, 97% of those sent to Indian numbers</li>
+        <li><b>0.7%</b>of ordinary texts flagged in the test set (2011 UK and Singapore SMS, so real Indian rates will be higher)</li>
+        <li><b>87 → 11</b>of 88 genuine bank alerts wrongly flagged, before and after the fix</li>
+      </ul>
+      <div class="links"><a class="btn p" href="https://github.com/atharvalovekar/fraudlens">Source and results</a></div>
     </div>
   </article>
 </section>
