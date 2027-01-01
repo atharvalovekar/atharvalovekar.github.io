@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbonDuty: EU carbon border cost for Indian steel and aluminium</title>
+<meta name="description" content="Work out the embedded emissions of your steel or aluminium and what EU CBAM certificates will cost your buyer each year from 2026 to 2034. Runs in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">CD</span> CarbonDuty</a>
+    <nav><a href="#calc">Calculator</a><a href="#how">How it works</a><a href="https://github.com/atharvalovekar/carbonduty">Source</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker">EU Carbon Border Adjustment Mechanism · definitive period from 1 Jan 2026</p>
+    <h1>Know the carbon duty on your steel <em>before your EU buyer quotes it back to you</em>.</h1>
+    <p class="lede">From 2026, EU importers buy a certificate for every tonne of CO₂ embedded in the steel and aluminium they bring in, and free allocation in the EU falls to zero by 2034. CarbonDuty works out your product's embedded emissions from your own fuel, material and electricity use, then shows the certificate cost year by year.</p>
+    <ul class="facts">
+      <li><b>Calculation-based method</b> with IPCC 2006 fuel factors</li>
+      <li><b>2026 to 2034</b> free-allocation phase-out</li>
+      <li><b>Runs in your browser</b>: your plant data is not sent anywhere</li>
+    </ul>
+  </section>
+
+  <section id="calc" class="wrap calc">
+    <div class="sheet" aria-labelledby="in-h">
+      <div class="sheet-head">
+        <h2 id="in-h"><span class="num">1</span> Your installation</h2>
+        <label class="pick">Start from
+          <select id="profile"></select>
+        </label>
+      </div>
+      <p class="note" id="profile-note">Illustrative profiles are built from typical input ratios, not from any real plant's data. Replace them with your monitored figures.</p>
+
+      <div class="grid">
+        <label>Name<input id="name"></label>
+        <label>Sector
+          <select id="sector"><option value="iron_steel">Iron and steel</option><option value="aluminium">Aluminium</option></select>
+        </label>
+        <label>Product<input id="product"></label>
+        <label>Output in the period <span class="unit">t</span><input id="output" type="number" min="1" step="1000" inputmode="decimal"></label>
+        <label>Electricity used <span class="unit">MWh</span><input id="electricity" type="number" min="0" step="1000" inputmode="decimal"></label>
+        <label>Grid emission factor <span class="unit">tCO₂/MWh</span><input id="grid" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Waste gas or exported heat deduction <span class="unit">tCO₂</span><input id="credit" type="number" min="0" step="100" inputmode="decimal"></label>
+      </div>
+
+      <details open><summary>Fuels burned <span class="unit">t</span></summary><div class="grid" id="fuels"></div></details>
+      <details><summary>Process materials <span class="unit">t</span></summary><div class="grid" id="process"></div>
+        <label class="only-al">PFC emissions <span class="unit">tCO₂e per t aluminium</span><input id="pfc_rate" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      </details>
+      <details><summary>Precursor bought in (DRI, pig iron)</summary>
+        <div class="grid">
+          <label>Precursor used <span class="unit">t</span><input id="pre_tonnes" type="number" min="0" step="100" inputmode="decimal"></label>
+          <label>Its direct embedded emissions <span class="unit">tCO₂/t</span><input id="pre_see" type="number" min="0" step="0.05" inputmode="decimal"></label>
+        </div>
+      </details>
+
+      <h2 class="sub-h"><span class="num">2</span> Shipment and prices</h2>
+      <div class="grid">
+        <label>Tonnes exported to the EU a year<input id="shipped" type="number" min="0" step="1000" inputmode="decimal"></label>
+        <label>EU carbon price <span class="unit">€/tCO₂</span><input id="price" type="number" min="0" step="5" inputmode="decimal"></label>
+        <label>EU benchmark for the product <span class="unit">tCO₂/t, 0 = not applied</span><input id="benchmark" type="number" min="0" step="0.05" inputmode="decimal"></label>
+        <label>Carbon price paid in India <span class="unit">€/tCO₂</span><input id="origin" type="number" min="0" step="1" inputmode="decimal"></label>
+        <label>Euro to rupee<input id="fx" type="number" min="1" step="1" inputmode="decimal"></label>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="status" id="status">Loading the calculator (Python in your browser, about 10 MB the first time)…</div>
+      <div id="out" hidden>
+        <div class="stamp">
+          <span class="stamp-k">Certificate cost in 2034</span>
+          <span class="stamp-v" id="v2034">–</span>
+          <span class="stamp-s" id="v2034s">per tonne exported</span>
+        </div>
+        <div class="tiles">
+          <div><span>Direct</span><b id="see_d">–</b><small>tCO₂ per t</small></div>
+          <div><span>Indirect, reported</span><b id="see_i">–</b><small>tCO₂ per t</small></div>
+          <div class="hl"><span>Counted by CBAM</span><b id="see_c">–</b><small id="see_c_note">tCO₂ per t</small></div>
+        </div>
+        <h3>Cost per tonne, 2026 to 2034</h3>
+        <div class="chart" id="chart" role="img" aria-label="Certificate cost per tonne by year"></div>
+        <div class="table-wrap"><table id="path"><thead><tr><th>Year</th><th>Certificates</th><th>Net cost €</th><th>€ per t</th><th>₹ crore</th></tr></thead><tbody></tbody></table></div>
+        <h3>If the EU carbon price moves (2034)</h3>
+        <div class="sens" id="sens"></div>
+        <button id="xlsx" class="btn">Download the working file (.xlsx)</button>
+        <p class="small" id="xlsx-note">Summary, source streams and cost path, to share with your EU importer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="wrap how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Direct emissions.</b> Each fuel's tonnes × IPCC 2006 net calorific value × emission factor, plus process CO₂ from limestone, dolomite, electrodes and anodes, minus waste gas and heat sent elsewhere.</li>
+      <li><b>Specific embedded emissions.</b> Direct emissions plus the emissions embedded in bought-in precursors, divided by output. Electricity emissions are shown but, for iron, steel and aluminium, CBAM counts direct emissions only.</li>
+      <li><b>Certificate cost.</b> Embedded tonnes of CO₂ minus the benchmark × the year's share of EU free allocation (97.5% in 2026 down to 0 in 2034), × the EU carbon price, minus any carbon price already paid in India.</li>
+    </ol>
+    <p class="small">A planning tool, not the official declaration: that must use your installation's monitored data and the EU's templates. The calculator is the same Python package as the <a href="https://github.com/atharvalovekar/carbonduty">source repository</a>, with 12 tests, running here through Pyodide.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>CarbonDuty · open source · fonts under the SIL Open Font License</span>
+</footer>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
