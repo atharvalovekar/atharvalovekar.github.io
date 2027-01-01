@@ -96,3 +96,4 @@ th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color
   .stamp-v{font-size:38px}
   .sheet{padding:18px 14px 22px 18px}
 }
+.flat{background:var(--oxide-soft);border-left:3px solid var(--oxide);padding:6px 10px;margin:8px 0 0}

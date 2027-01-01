@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const FIELDS = ["name", "sector", "product", "output", "electricity", "grid", "credit", "pfc_rate", "pre_tonnes", "pre_see",
   "shipped", "price", "benchmark", "origin", "fx"];
 const LABEL = (k) => k.replace(/_/g, " ").replace(/\bcaco3\b/i, "(CaCO₃)").replace(/\bcamgco3 2\b/i, "(CaMg(CO₃)₂)")
-  .replace(/^\w/, (c) => c.toUpperCase());
+  .replace(/^\w/, (c) => c.toUpperCase()).replace(/^Lpg$/, "LPG");
 
 let py, meta, bridge, timer;
 const eur = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
@@ -70,6 +70,7 @@ function render(o, d) {
   $("see_c").textContent = f2(o.see_counted);
   $("see_c_note").textContent = o.indirect_counted ? "tCO₂ per t, direct + indirect" : "tCO₂ per t, direct only for this sector";
   $("chart").innerHTML = chart(o.path);
+  $("flat-note").hidden = +d.benchmark > 0;
   $("path").tBodies[0].innerHTML = o.path.map((r) =>
     `<tr><td>${r.year}</td><td>${eur.format(Math.round(r.certificates))}</td><td>${eur.format(Math.round(r.net_eur))}</td><td>${f1(r.per_t)}</td><td>${f2(r.net_inr / 1e7)}</td></tr>`).join("");
   $("sens").innerHTML = o.sensitivity.map((s) =>
