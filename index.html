@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atharva Lovekar · software that Indian businesses can use today</title>
-<meta name="description" content="Projects by Atharva Lovekar: Taalmel, UploadKaro, LogMask, RealDeps and CarbonDuty. Each one is live or installable, with its source and test results.">
+<meta name="description" content="Projects by Atharva Lovekar: Taalmel, UploadKaro, LogMask, RealDeps, CarbonDuty, Wattbill, FraudLens and TariffDesk. Each one is live or installable, with its source and test results.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142033'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23f2b544' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Source Serif 4";src:url(assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -66,7 +66,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 <section class="intro wrap">
   <p class="k">Computer science, SRM Institute of Science and Technology · graduating 2027 · Mumbai</p>
   <h1>I build software that people can <em>use today</em>, and I show the numbers.</h1>
-  <p class="lede">Seven projects, each aimed at a problem someone in India pays to solve: sellers chasing marketplace payouts, applicants fighting KB limits, factories overpaying for power, people getting scam texts, engineering teams under the DPDP Act, developers taking AI-suggested packages, and exporters facing the EU's carbon border charge.</p>
+  <p class="lede">Eight projects, each aimed at a problem someone in India pays to solve: sellers chasing marketplace payouts, applicants fighting KB limits, factories overpaying for power, consumers looking for the electricity rule that applies to them, people getting scam texts, engineering teams under the DPDP Act, developers taking AI-suggested packages, and exporters facing the EU's carbon border charge.</p>
   <div class="rule"><span>every number below is from a test or a run in the repo</span><span>no sign-up needed to try any of them</span></div>
 </section>
 
@@ -168,6 +168,19 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         <li><b>87 → 11</b>of 88 genuine bank alerts wrongly flagged, before and after the fix</li>
       </ul>
       <div class="links"><a class="btn p" href="fraudlens/">Check a message</a><a class="btn" href="https://github.com/atharvalovekar/fraudlens">Source and results</a></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="side"><span class="tag live">Live tool</span><span class="stack">JavaScript · transformers.js · Qwen3 1.7B · BM25</span></div>
+    <div>
+      <h3>TariffDesk</h3>
+      <p class="what">Answers questions about Maharashtra's electricity rules from MERC's own tariff order and regulations (263 pages). A small AI model runs in the browser, cites the page for every fact and opens the PDF at that page, and it turns down questions the documents don't cover.</p>
+      <ul class="nums">
+        <li><b>60.5%</b>of 86 held-out questions answered with the right fact, against 1.2% for the same model without the documents</li>
+        <li><b>92%</b>of the figures in its answers are on the page it cites</li>
+        <li><b>8 of 15</b>out-of-scope questions turned down; it still answers the rest, and the site says so</li>
+      </ul>
+      <div class="links"><a class="btn p" href="tariffdesk/">Ask a question</a><a class="btn" href="https://github.com/atharvalovekar/tariffdesk">Source and results</a></div>
     </div>
   </article>
 </section>
