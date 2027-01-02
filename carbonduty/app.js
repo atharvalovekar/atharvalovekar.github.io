@@ -52,7 +52,7 @@ function chart(path) {
   const y = (v) => pad.t + (H - pad.t - pad.b) * (1 - v / max);
   const ticks = [0, max / 2, max];
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
-  for (const t of ticks) s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="#cfd2d6" stroke-dasharray="3 3"/><text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">€${eur.format(t)}</text>`;
+  for (const t of ticks) s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--rule)" stroke-dasharray="3 3"/><text x="${pad.l - 6}" y="${y(t) + 4}" text-anchor="end">€${eur.format(t)}</text>`;
   path.forEach((r, i) => {
     const x = pad.l + i * bw + bw * 0.18, w = bw * 0.64, top = y(r.per_t);
     s += `<rect class="bar${i === path.length - 1 ? " last" : ""}" x="${x}" y="${top}" width="${w}" height="${H - pad.b - top}"><title>${r.year}: €${f1(r.per_t)} per tonne</title></rect>`;
