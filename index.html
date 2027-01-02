@@ -58,20 +58,20 @@ h1{font:600 clamp(36px,5.2vw,60px)/1.04 var(--head);letter-spacing:-.025em;margi
 .board .live{display:inline-flex;align-items:center;gap:8px}
 .board .live i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.slide{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 0 18px}
+.slide{min-height:292px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 0 18px}
 .slide .name{font:600 18px var(--head);display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .slide .name svg{width:22px;height:22px;color:var(--acc)}
-.slide .fig{font:600 clamp(44px,6.4vw,76px)/1 var(--head);letter-spacing:-.03em;margin:0 0 12px;overflow-wrap:anywhere}
+.slide .fig{font:600 clamp(40px,5.4vw,68px)/1.02 var(--head);letter-spacing:-.03em;margin:0 0 12px;overflow-wrap:anywhere}
 .slide .cap{font-size:16px;color:var(--panel-2);max-width:40ch;margin:0}
 .slide>*{transition:opacity .45s ease,transform .45s ease}
 .slide.out>*{opacity:0;transform:translateY(8px)}
-.ticks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:8px}
-.ticks button{appearance:none;border:0;background:none;padding:14px 0 6px;cursor:pointer;color:var(--panel-2);font:500 12px var(--sans);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 10px;margin-top:8px}
+.ticks button{appearance:none;border:0;background:none;padding:10px 0 4px;min-height:44px;cursor:pointer;color:var(--panel-2);font:500 12px var(--sans);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ticks button span{display:block;height:3px;border-radius:2px;background:color-mix(in srgb,var(--panel-ink) 18%,transparent);margin-bottom:8px;overflow:hidden}
 .ticks button span i{display:block;height:100%;width:0;background:var(--acc)}
 .ticks button.on{color:var(--panel-ink)}
 .ticks button.done span i{width:100%}
-@media (max-width:560px){.ticks button{font-size:0;padding-bottom:2px}.ticks button span{margin-bottom:0}}
+@media (max-width:380px){.ticks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* facts row */
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -143,7 +143,7 @@ footer .btn.p:hover{background:var(--panel-ink);border-color:var(--panel-ink);co
 <main>
 <section class="hero"><div class="wrap grid">
   <div>
-    <p class="who"><span>Computer science, SRM Institute of Science and Technology</span><span>Graduating 2027</span><span>Mumbai</span></p>
+    <p class="who"><span>Computer science, SRM Institute of Science and Technology · graduating 2027 · Mumbai</span></p>
     <h1>I build software that people can use today, and I show the numbers.</h1>
     <p class="lede">Eight projects, each aimed at a problem someone in India pays to solve: sellers chasing marketplace payouts, applicants fighting KB limits, factories overpaying for power, consumers looking for the electricity rule that applies to them, people getting scam texts, engineering teams under the DPDP Act, developers taking AI-suggested packages, and exporters facing the EU's carbon border charge.</p>
     <div class="cta"><a class="btn p" href="#work">See the projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a><a class="btn" href="https://github.com/atharvalovekar">Code on GitHub</a></div>
