@@ -5,196 +5,291 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atharva Lovekar · software that Indian businesses can use today</title>
 <meta name="description" content="Projects by Atharva Lovekar: Taalmel, UploadKaro, LogMask, RealDeps, CarbonDuty, Wattbill, FraudLens and TariffDesk. Each one is live or installable, with its source and test results.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142033'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23f2b544' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b10'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%2300c774' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Source Serif 4";src:url(assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Source Serif 4";src:url(assets/fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
-:root{--bg:#f6f4ef;--ink:#142033;--ink2:#4a5568;--rule:#d9d5cc;--card:#fffdf9;--gold:#f2b544;--navy:#142033;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+:root{color-scheme:light dark;
+  --bg:#ffffff;--ink:#0b0b10;--ink2:#4b5260;--mist:#eafaf2;--rule:#e6e8ec;--card:#ffffff;--acc:#00a862;--acc-ink:#00733f;
+  --panel:#0b0b10;--panel-ink:#f4f6f8;--panel-2:#9aa3ad;
+  --head:"Space Grotesk",system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(11,11,16,.04),0 8px 24px rgba(11,11,16,.06);--shadow-hi:0 2px 4px rgba(11,11,16,.05),0 18px 40px rgba(11,11,16,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#07130d;--ink:#e9f3ee;--ink2:#a7b5ad;--mist:#0c2118;--rule:#173126;--card:#0b1b14;--acc:#00c774;--acc-ink:#3ee08f;
+  --panel:#0f2419;--panel-ink:#e9f3ee;--panel-2:#8fa69a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--shadow-hi:0 2px 4px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header{padding:22px 0;border-bottom:1px solid var(--rule)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.me{font-weight:600;text-decoration:none;display:flex;gap:10px;align-items:center}
-.me b{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--navy);color:var(--gold);font:700 13px var(--mono);border-radius:6px}
-header nav{display:flex;gap:16px;font-size:14px}header nav a{text-decoration:none;color:var(--ink2)}header nav a:hover{color:var(--ink)}
-.intro{padding:64px 0 40px}
-.intro p.k{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8a6a1f;margin:0 0 14px}
-h1{font:600 clamp(32px,5vw,56px)/1.06 var(--serif);margin:0 0 18px;max-width:18ch;letter-spacing:-.015em}
-h1 em{font-weight:400}
-.intro .lede{max-width:62ch;color:var(--ink2);font-size:18px;margin:0}
-.rule{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.rule span{font:13px var(--mono);border:1px solid var(--rule);background:var(--card);padding:5px 10px}
-h2{font:600 26px var(--serif);margin:0 0 18px}
-.work{padding:20px 0 50px}
-.proj{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;padding:28px 0;border-top:1px solid var(--rule)}
-.proj:last-child{border-bottom:1px solid var(--rule)}
-.side{display:flex;flex-direction:column;gap:8px}
-.tag{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;align-self:flex-start;background:var(--navy);color:#fff}
-.tag.live{background:#1f6b48}.tag.oss{background:#314a72}
-.stack{font:12px var(--mono);color:var(--ink2)}
-.proj h3{font:600 24px var(--serif);margin:0 0 4px}
-.proj .what{font-size:17px;margin:0 0 14px;max-width:62ch}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 16px;padding:0;list-style:none}
-.nums li{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--gold);padding:10px 12px;font-size:14px;color:var(--ink2)}
-.nums b{display:block;font:600 20px var(--mono);color:var(--ink)}
-.links{display:flex;gap:10px;flex-wrap:wrap}
-.btn{font:600 14px var(--sans);text-decoration:none;padding:9px 14px;border:1px solid var(--ink)}
-.btn.p{background:var(--ink);color:#fff}.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.also{padding:10px 0 50px}
-.also p{max-width:66ch;color:var(--ink2)}
-footer{border-top:1px solid var(--rule);padding:26px 0 40px;font-size:14px}
-footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
-footer nav{display:flex;gap:16px;flex-wrap:wrap}
-@media (max-width:720px){.proj{grid-template-columns:1fr;gap:12px}.side{flex-direction:row;flex-wrap:wrap;align-items:center}.intro{padding:40px 0 26px}header nav a:nth-child(2){display:none}}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.me{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 16px var(--head);letter-spacing:-.01em}
+.me b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--panel);color:var(--acc);font:700 13px var(--head)}
+nav.top{display:flex;gap:4px;align-items:center}
+nav.top a{text-decoration:none;color:var(--ink2);font-size:15px;padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+nav.top a:hover{color:var(--ink);background:var(--mist)}
+@media (max-width:640px){nav.top a.hide-s{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,84px) 0 clamp(32px,5vw,64px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.who{font-size:15px;color:var(--ink2);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.who span{display:inline-flex;align-items:center;gap:8px}
+.who span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+h1{font:600 clamp(36px,5.2vw,60px)/1.04 var(--head);letter-spacing:-.025em;margin:0 0 20px;max-width:15ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:56ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--ink2)}
+.btn.p{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.p:hover{background:var(--acc-ink);border-color:var(--acc-ink);color:#fff}
+.btn svg{width:16px;height:16px}
+
+/* proof board */
+.board{position:relative;background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow-hi);overflow:hidden;isolation:isolate}
+.board::before{content:"";position:absolute;inset:auto -20% -55% 30%;height:90%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 40%,transparent),transparent);z-index:-1}
+.board .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--panel-2)}
+.board .live{display:inline-flex;align-items:center;gap:8px}
+.board .live i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.slide{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 0 18px}
+.slide .name{font:600 18px var(--head);display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.slide .name svg{width:22px;height:22px;color:var(--acc)}
+.slide .fig{font:600 clamp(44px,6.4vw,76px)/1 var(--head);letter-spacing:-.03em;margin:0 0 12px;overflow-wrap:anywhere}
+.slide .cap{font-size:16px;color:var(--panel-2);max-width:40ch;margin:0}
+.slide>*{transition:opacity .45s ease,transform .45s ease}
+.slide.out>*{opacity:0;transform:translateY(8px)}
+.ticks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:8px}
+.ticks button{appearance:none;border:0;background:none;padding:14px 0 6px;cursor:pointer;color:var(--panel-2);font:500 12px var(--sans);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticks button span{display:block;height:3px;border-radius:2px;background:color-mix(in srgb,var(--panel-ink) 18%,transparent);margin-bottom:8px;overflow:hidden}
+.ticks button span i{display:block;height:100%;width:0;background:var(--acc)}
+.ticks button.on{color:var(--panel-ink)}
+.ticks button.done span i{width:100%}
+@media (max-width:560px){.ticks button{font-size:0;padding-bottom:2px}.ticks button span{margin-bottom:0}}
+
+/* facts row */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts div{padding:22px 20px;border-left:1px solid var(--rule)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:600 clamp(26px,3vw,34px)/1.1 var(--head);letter-spacing:-.02em}
+.facts span{font-size:15px;color:var(--ink2)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* projects */
+.work{padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px}
+h2{font:600 clamp(30px,3.6vw,42px)/1.08 var(--head);letter-spacing:-.02em;margin:0}
+.head p{margin:8px 0 0;color:var(--ink2);max-width:54ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{appearance:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink2);font:500 14px var(--sans);cursor:pointer;transition:all .15s}
+.filters button:hover{color:var(--ink);border-color:var(--ink2)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:clamp(22px,2.6vw,30px);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,opacity .3s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi)}
+.card.hid{display:none}
+.card.fade{opacity:0}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--mist);color:var(--acc-ink)}
+.ico svg{width:24px;height:24px}
+.tag{font-size:13px;font-weight:500;color:var(--acc-ink);background:var(--mist);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.card h3{font:600 26px/1.15 var(--head);letter-spacing:-.015em;margin:0 0 8px}
+.card .what{margin:0 0 20px;color:var(--ink2)}
+.nums{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.nums li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--ink2)}
+.nums b{font:600 20px/1.2 var(--head);color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.nums li:first-child b{color:var(--acc-ink)}
+@media (max-width:480px){.nums li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.stack{font-size:14px;color:var(--ink2);margin:0 0 20px}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+
+/* research */
+.more{padding:0 0 clamp(48px,7vw,96px)}
+.more .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.more .grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--mist);border-radius:20px;padding:clamp(22px,2.6vw,30px)}
+.panel h3{font:600 22px/1.2 var(--head);margin:0 0 8px}
+.panel p{margin:0 0 14px;color:var(--ink2)}
+.panel a.more-link{font-weight:600;color:var(--acc-ink);text-decoration:none}
+.panel a.more-link:hover{text-decoration:underline}
+
+/* footer */
+footer{background:var(--panel);color:var(--panel-ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding-top:40px;padding-bottom:44px}
+footer h2{font-size:clamp(26px,3vw,34px);color:var(--panel-ink)}
+footer p{margin:6px 0 0;color:var(--panel-2)}
+footer nav{display:flex;flex-wrap:wrap;gap:10px}
+footer .btn{background:transparent;color:var(--panel-ink);border-color:color-mix(in srgb,var(--panel-ink) 25%,transparent)}
+footer .btn:hover{border-color:var(--acc);color:var(--acc)}
+footer .btn.p{background:var(--acc);border-color:var(--acc);color:#04130b}
+footer .btn.p:hover{background:var(--panel-ink);border-color:var(--panel-ink);color:var(--panel)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="me" href="./"><b>AL</b> Atharva Lovekar</a>
-  <nav><a href="#work">Projects</a><a href="range-companion/">Design work</a><a href="https://github.com/atharvalovekar">GitHub</a><a href="https://www.linkedin.com/in/atharvalovekar">LinkedIn</a></nav>
+<header id="hdr"><div class="wrap bar">
+  <a class="me" href="./"><b>AL</b>Atharva Lovekar</a>
+  <nav class="top"><a href="#work">Projects</a><a class="hide-s" href="range-companion/">Design work</a><a href="https://github.com/atharvalovekar">GitHub</a><a href="https://www.linkedin.com/in/atharvalovekar">LinkedIn</a></nav>
 </div></header>
 
 <main>
-<section class="intro wrap">
-  <p class="k">Computer science, SRM Institute of Science and Technology · graduating 2027 · Mumbai</p>
-  <h1>I build software that people can <em>use today</em>, and I show the numbers.</h1>
-  <p class="lede">Eight projects, each aimed at a problem someone in India pays to solve: sellers chasing marketplace payouts, applicants fighting KB limits, factories overpaying for power, consumers looking for the electricity rule that applies to them, people getting scam texts, engineering teams under the DPDP Act, developers taking AI-suggested packages, and exporters facing the EU's carbon border charge.</p>
-  <div class="rule"><span>every number below is from a test or a run in the repo</span><span>no sign-up needed to try any of them</span></div>
-</section>
+<section class="hero"><div class="wrap grid">
+  <div>
+    <p class="who"><span>Computer science, SRM Institute of Science and Technology</span><span>Graduating 2027</span><span>Mumbai</span></p>
+    <h1>I build software that people can use today, and I show the numbers.</h1>
+    <p class="lede">Eight projects, each aimed at a problem someone in India pays to solve: sellers chasing marketplace payouts, applicants fighting KB limits, factories overpaying for power, consumers looking for the electricity rule that applies to them, people getting scam texts, engineering teams under the DPDP Act, developers taking AI-suggested packages, and exporters facing the EU's carbon border charge.</p>
+    <div class="cta"><a class="btn p" href="#work">See the projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a><a class="btn" href="https://github.com/atharvalovekar">Code on GitHub</a></div>
+  </div>
+  <div class="board" id="board" aria-roledescription="carousel" aria-label="One measured result from each project">
+    <div class="top"><span class="live"><i></i>Measured in each repo</span><span id="count">1 / 8</span></div>
+    <div class="slide" id="slide" aria-live="polite"></div>
+    <div class="ticks" id="ticks" role="tablist"></div>
+  </div>
+</div></section>
 
-<section id="work" class="work wrap">
-  <h2>Projects</h2>
+<div class="wrap"><div class="facts">
+  <div><b>8</b><span>projects, each with its source</span></div>
+  <div><b>7</b><span>you can try in a browser</span></div>
+  <div><b>1</b><span>Action on the GitHub Marketplace</span></div>
+  <div><b>0</b><span>sign-ups needed to try any of them</span></div>
+</div></div>
 
-  <article class="proj">
-    <div class="side"><span class="tag live">Live product</span><span class="stack">JavaScript · Cloudflare Pages, Workers, D1 · Razorpay</span></div>
-    <div>
-      <h3>Taalmel</h3>
-      <p class="what">Finds the money Amazon, Flipkart, Meesho and couriers owe an online seller, from the reports the seller already downloads. The check runs in the browser, so no file is uploaded.</p>
-      <ul class="nums">
-        <li><b>30</b>arithmetic checks on payouts, fees, returns and courier bills</li>
-        <li><b>2,942 of 2,942</b>planted errors found in 977,502 report rows, no false findings</li>
-        <li><b>193</b>automated tests</li>
-      </ul>
-      <div class="links"><a class="btn p" href="https://taalmelapp.com">Open Taalmel</a><a class="btn" href="https://taalmelapp.com/sample-report.html">See a sample report</a></div>
-    </div>
-  </article>
+<section id="work" class="work"><div class="wrap">
+  <div class="head">
+    <div><h2>Projects</h2><p>Every number below is from a test or a run in the repo.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+</div></section>
 
-  <article class="proj">
-    <div class="side"><span class="tag live">Live product</span><span class="stack">JavaScript · Canvas · pdf-lib · pdf.js</span></div>
-    <div>
-      <h3>UploadKaro</h3>
-      <p class="what">Makes exam and job form photos, signatures and PDFs the exact size a portal asks for. Exam presets cite the official notice and the date it was checked.</p>
-      <ul class="nums">
-        <li><b>KB-exact</b>JPEG quality is binary-searched to land inside the limit</li>
-        <li><b>6</b>languages: English, Hindi, Marathi, Tamil, Telugu, Kannada</li>
-        <li><b>0</b>files uploaded: everything runs on the device</li>
-      </ul>
-      <div class="links"><a class="btn p" href="https://uploadkaro.com">Open UploadKaro</a></div>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="side"><span class="tag oss">Open source</span><span class="stack">Go · OpenTelemetry Collector · WebAssembly</span></div>
-    <div>
-      <h3>LogMask</h3>
-      <p class="what">An OpenTelemetry Collector processor that masks Aadhaar, PAN, GSTIN, UPI, card, mobile and other Indian identifiers in logs, traces and metrics before they leave the server, using each ID's real checksum.</p>
-      <ul class="nums">
-        <li><b>122,186</b>planted IDs in 100,000 log lines, none missed</li>
-        <li><b>13,456 → 0</b>false alarms on card numbers, plain regex vs LogMask</li>
-        <li><b>~50,000</b>records a second on a single CPU core</li>
-      </ul>
-      <div class="links"><a class="btn p" href="logmask/">Try it in the browser</a><a class="btn" href="https://github.com/atharvalovekar/logmask">Source and benchmarks</a></div>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="side"><span class="tag oss">GitHub Marketplace</span><span class="stack">Python · GitHub Actions · PyPI and npm APIs</span></div>
-    <div>
-      <h3>RealDeps</h3>
-      <p class="what">A GitHub Action that checks every new PyPI or npm dependency in a pull request and blocks names that don't exist, look-alikes of popular packages and brand-new packages with install scripts, the way AI-suggested "slopsquatting" attacks work.</p>
-      <ul class="nums">
-        <li><b>1 line</b>to add to a workflow, zero dependencies</li>
-        <li><b>3 of 3</b>made-up PyPI names blocked in the live registry run</li>
-        <li><b>15</b>tests in CI on Python 3.11 to 3.13</li>
-      </ul>
-      <div class="links"><a class="btn p" href="https://github.com/marketplace/actions/realdeps-block-hallucinated-packages">See it on the Marketplace</a><a class="btn" href="https://github.com/atharvalovekar/realdeps">Source</a></div>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="side"><span class="tag oss">Open source</span><span class="stack">Python · Pyodide · openpyxl</span></div>
-    <div>
-      <h3>CarbonDuty</h3>
-      <p class="what">Works out the embedded emissions of a steel or aluminium product and what EU CBAM certificates will cost the buyer each year from 2026 to 2034, with an Excel working file to share with the importer.</p>
-      <ul class="nums">
-        <li><b>€196 a tonne</b>added by 2034 for coal-DRI steel at €80/t CO₂</li>
-        <li><b>4</b>production routes modelled, with the free-allocation phase-out</li>
-        <li><b>12</b>tests, including one that the browser results match the package</li>
-      </ul>
-      <div class="links"><a class="btn p" href="carbonduty/">Open the calculator</a><a class="btn" href="https://github.com/atharvalovekar/carbonduty">Source</a></div>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="side"><span class="tag live">Live tool</span><span class="stack">JavaScript · Node test runner · GitHub Pages</span></div>
-    <div>
-      <h3>Wattbill</h3>
-      <p class="what">Rebuilds a Maharashtra factory's or shop's MSEDCL power bill line by line from MERC's March 2026 tariff order, shows where the money goes, and prices each fix: contract demand, power factor, peak-hour shifting and rooftop solar.</p>
-      <ul class="nums">
-        <li><b>₹3,54,798.96</b>MSEDCL's own published HT sample bill, matched to the paisa</li>
-        <li><b>₹8.9 lakh a year</b>saved on that bill without buying anything (20.3%)</li>
-        <li><b>5.4 years</b>payback for a 65 kWp rooftop system, from NASA sunshine data</li>
-      </ul>
-      <div class="links"><a class="btn p" href="wattbill/">Check a bill</a><a class="btn" href="https://github.com/atharvalovekar/wattbill">Source</a></div>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="side"><span class="tag live">Live tool</span><span class="stack">Python · scikit-learn · JavaScript</span></div>
-    <div>
-      <h3>FraudLens</h3>
-      <p class="what">Checks an SMS or WhatsApp text for the lures Indian scams use (KYC threats, power cut notices, parcels, reward points, fake jobs) with 24 rules plus a text model trained on 14,589 reported scam messages. Tested on messages it never saw.</p>
-      <ul class="nums">
-        <li><b>92%</b>of unseen scam texts caught, 97% of those sent to Indian numbers</li>
-        <li><b>0.7%</b>of ordinary texts flagged in the test set (2011 UK and Singapore SMS, so real Indian rates will be higher)</li>
-        <li><b>87 → 11</b>of 88 genuine bank alerts wrongly flagged, before and after the fix</li>
-      </ul>
-      <div class="links"><a class="btn p" href="fraudlens/">Check a message</a><a class="btn" href="https://github.com/atharvalovekar/fraudlens">Source and results</a></div>
-    </div>
-  </article>
-  <article class="proj">
-    <div class="side"><span class="tag live">Live tool</span><span class="stack">JavaScript · transformers.js · Qwen3 1.7B · BM25</span></div>
-    <div>
-      <h3>TariffDesk</h3>
-      <p class="what">Answers questions about Maharashtra's electricity rules from MERC's own tariff order and regulations (263 pages). A small AI model runs in the browser, cites the page for every fact and opens the PDF at that page, and it turns down questions the documents don't cover.</p>
-      <ul class="nums">
-        <li><b>60.5%</b>of 86 held-out questions answered with the right fact, against 1.2% for the same model without the documents</li>
-        <li><b>92%</b>of the figures in its answers are on the page it cites</li>
-        <li><b>8 of 15</b>out-of-scope questions turned down; it still answers the rest, and the site says so</li>
-      </ul>
-      <div class="links"><a class="btn p" href="tariffdesk/">Ask a question</a><a class="btn" href="https://github.com/atharvalovekar/tariffdesk">Source and results</a></div>
-    </div>
-  </article>
-</section>
-
-<section class="also wrap">
-  <h2>Also</h2>
-  <p><a href="range-companion/">Range Companion</a>: a working prototype and implementation spec for an in-ride range estimate on an electric scooter, about how an AI estimate should reach a rider.</p>
-  <p>Research: EEG and ECG fusion for seizure onset detection.</p>
-</section>
+<section class="more"><div class="wrap grid">
+  <div class="panel"><h3>Research</h3><p>EEG and ECG fusion for seizure onset detection.</p><a class="more-link" href="https://github.com/atharvalovekar/BrainBeat">BrainBeat on GitHub →</a></div>
+  <div class="panel"><h3>Design work</h3><p>Range Companion: a working prototype and implementation spec for an in-ride range estimate on an electric scooter, about how an AI estimate should reach a rider.</p><a class="more-link" href="range-companion/">Open Range Companion →</a></div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
-  <span>Atharva Lovekar · Mumbai</span>
-  <nav><a href="mailto:atharvalovekar3@gmail.com">atharvalovekar3@gmail.com</a><a href="https://www.linkedin.com/in/atharvalovekar">LinkedIn</a><a href="https://github.com/atharvalovekar">GitHub</a></nav>
+  <div><h2>Atharva Lovekar</h2><p>Mumbai · atharvalovekar3@gmail.com</p></div>
+  <nav><a class="btn p" href="mailto:atharvalovekar3@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/atharvalovekar">LinkedIn</a><a class="btn" href="https://github.com/atharvalovekar">GitHub</a></nav>
 </div></footer>
+
+<script>
+{
+const I = {
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  upload:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 16V8M8.5 11.5 12 8l3.5 3.5"/>',
+  mask:'<path d="M4 6h16M4 12h6M14 12h6M4 18h16"/><rect x="9" y="9.5" width="6" height="5" rx="1" fill="currentColor" stroke="none"/>',
+  box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="m8.5 10.8 2 1.9 3.5-3.6" />',
+  factory:'<path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/><path d="M7 18h2M12 18h2M17 18h2"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  lens:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11.5c-1.6-.9-3 0-3 1.1 0 2.3 5 1.2 5 3.6 0 1.1-1.3 1.9-3 1"/>',
+};
+const P = [
+  {n:"Taalmel",i:"receipt",tag:"Live product",f:["live"],stack:"JavaScript · Cloudflare Pages, Workers, D1 · Razorpay",
+   what:"Finds the money Amazon, Flipkart, Meesho and couriers owe an online seller, from the reports the seller already downloads. The check runs in the browser, so no file is uploaded.",
+   nums:[["2,942 of 2,942","planted errors found in 977,502 report rows, no false findings"],["30","arithmetic checks on payouts, fees, returns and courier bills"],["193","automated tests"]],
+   links:[["Open Taalmel","https://taalmelapp.com"],["See a sample report","https://taalmelapp.com/sample-report.html"]]},
+  {n:"UploadKaro",i:"upload",tag:"Live product",f:["live"],stack:"JavaScript · Canvas · pdf-lib · pdf.js",
+   what:"Makes exam and job form photos, signatures and PDFs the exact size a portal asks for. Exam presets cite the official notice and the date it was checked.",
+   nums:[["KB-exact","JPEG quality is binary-searched to land inside the limit"],["6","languages: English, Hindi, Marathi, Tamil, Telugu, Kannada"],["0","files uploaded: everything runs on the device"]],
+   links:[["Open UploadKaro","https://uploadkaro.com"]]},
+  {n:"TariffDesk",i:"doc",tag:"Live tool",f:["live","ai","energy"],stack:"JavaScript · transformers.js · Qwen3 1.7B · BM25",
+   what:"Answers questions about Maharashtra's electricity rules from MERC's own tariff order and regulations (263 pages). A small AI model runs in the browser, cites the page for every fact and opens the PDF at that page, and it turns down questions the documents don't cover.",
+   nums:[["60.5%","of 86 held-out questions answered with the right fact, against 1.2% for the same model without the documents"],["92%","of the figures in its answers are on the page it cites"],["8 of 15","out-of-scope questions turned down; it still answers the rest, and the site says so"]],
+   links:[["Ask a question","tariffdesk/"],["Source and results","https://github.com/atharvalovekar/tariffdesk"]]},
+  {n:"FraudLens",i:"lens",tag:"Live tool",f:["live","ai"],stack:"Python · scikit-learn · JavaScript",
+   what:"Checks an SMS or WhatsApp text for the lures Indian scams use (KYC threats, power cut notices, parcels, reward points, fake jobs) with 24 rules plus a text model trained on 14,589 reported scam messages. Tested on messages it never saw.",
+   nums:[["92%","of unseen scam texts caught, 97% of those sent to Indian numbers"],["0.7%","of ordinary texts flagged in the test set (2011 UK and Singapore SMS, so real Indian rates will be higher)"],["87 → 11","of 88 genuine bank alerts wrongly flagged, before and after the fix"]],
+   links:[["Check a message","fraudlens/"],["Source and results","https://github.com/atharvalovekar/fraudlens"]]},
+  {n:"Wattbill",i:"bolt",tag:"Live tool",f:["live","energy"],stack:"JavaScript · Node test runner · GitHub Pages",
+   what:"Rebuilds a Maharashtra factory's or shop's MSEDCL power bill line by line from MERC's March 2026 tariff order, shows where the money goes, and prices each fix: contract demand, power factor, peak-hour shifting and rooftop solar.",
+   nums:[["₹3,54,798.96","MSEDCL's own published HT sample bill, matched to the paisa"],["₹8.9 lakh a year","saved on that bill without buying anything (20.3%)"],["5.4 years","payback for a 65 kWp rooftop system, from NASA sunshine data"]],
+   links:[["Check a bill","wattbill/"],["Source","https://github.com/atharvalovekar/wattbill"]]},
+  {n:"LogMask",i:"mask",tag:"Open source",f:["dev"],stack:"Go · OpenTelemetry Collector · WebAssembly",
+   what:"An OpenTelemetry Collector processor that masks Aadhaar, PAN, GSTIN, UPI, card, mobile and other Indian identifiers in logs, traces and metrics before they leave the server, using each ID's real checksum.",
+   nums:[["122,186","planted IDs in 100,000 log lines, none missed"],["13,456 → 0","false alarms on card numbers, plain regex vs LogMask"],["~50,000","records a second on a single CPU core"]],
+   links:[["Try it in the browser","logmask/"],["Source and benchmarks","https://github.com/atharvalovekar/logmask"]]},
+  {n:"RealDeps",i:"box",tag:"GitHub Marketplace",f:["dev","ai"],stack:"Python · GitHub Actions · PyPI and npm APIs",
+   what:"A GitHub Action that checks every new PyPI or npm dependency in a pull request and blocks names that don't exist, look-alikes of popular packages and brand-new packages with install scripts, the way AI-suggested \"slopsquatting\" attacks work.",
+   nums:[["3 of 3","made-up PyPI names blocked in the live registry run"],["1 line","to add to a workflow, zero dependencies"],["15","tests in CI on Python 3.11 to 3.13"]],
+   links:[["See it on the Marketplace","https://github.com/marketplace/actions/realdeps-block-hallucinated-packages"],["Source","https://github.com/atharvalovekar/realdeps"]]},
+  {n:"CarbonDuty",i:"factory",tag:"Open source",f:["energy"],stack:"Python · Pyodide · openpyxl",
+   what:"Works out the embedded emissions of a steel or aluminium product and what EU CBAM certificates will cost the buyer each year from 2026 to 2034, with an Excel working file to share with the importer.",
+   nums:[["€196 a tonne","added by 2034 for coal-DRI steel at €80/t CO₂"],["4","production routes modelled, with the free-allocation phase-out"],["12","tests, including one that the browser results match the package"]],
+   links:[["Open the calculator","carbonduty/"],["Source","https://github.com/atharvalovekar/carbonduty"]]},
+];
+const F = [["all","All"],["live","Live products"],["ai","AI"],["dev","Developer tools"],["energy","Energy and climate"]];
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const $ = id => document.getElementById(id);
+
+$("cards").innerHTML = P.map(p => `<article class="card" data-f="${p.f.join(" ")}">
+  <div class="row"><span class="ico">${svg(p.i)}</span><span class="tag">${esc(p.tag)}</span></div>
+  <h3>${esc(p.n)}</h3><p class="what">${esc(p.what)}</p>
+  <ul class="nums">${p.nums.map(([b,t]) => `<li><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join("")}</ul>
+  <p class="stack">${esc(p.stack)}</p>
+  <div class="links">${p.links.map(([t,h],i) => `<a class="btn${i?"":" p"}" href="${h}">${esc(t)}</a>`).join("")}</div>
+</article>`).join("");
+
+$("filters").innerHTML = F.map(([k,t],i) => `<button type="button" data-k="${k}" aria-pressed="${i===0}">${t}</button>`).join("");
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of $("filters").children) x.setAttribute("aria-pressed", x === b);
+  const k = b.dataset.k;
+  for (const c of $("cards").children) {
+    const show = k === "all" || c.dataset.f.split(" ").includes(k);
+    if (show) { c.classList.remove("hid"); c.classList.add("fade"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove("fade"))); }
+    else c.classList.add("hid");
+  }
+});
+
+// proof board: one measured result per project, advancing on its own unless the visitor points at it
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DUR = 4200;
+let cur = 0, t0 = 0, paused = false, raf = 0;
+$("ticks").innerHTML = P.map((p,i) => `<button type="button" role="tab" aria-label="${esc(p.n)}" data-i="${i}"><span><i></i></span>${esc(p.n)}</button>`).join("");
+const ticks = [...$("ticks").children];
+function show(i, anim) {
+  cur = (i + P.length) % P.length;
+  const p = P[cur], [b, t] = p.nums[0];
+  const html = `<p class="name">${svg(p.i)}${esc(p.n)}</p><p class="fig">${esc(b)}</p><p class="cap">${esc(t)}</p>`;
+  const s = $("slide");
+  if (anim && !reduce) { s.classList.add("out"); setTimeout(() => { s.innerHTML = html; s.classList.remove("out"); }, 260); }
+  else s.innerHTML = html;
+  $("count").textContent = `${cur + 1} / ${P.length}`;
+  ticks.forEach((b, j) => { b.classList.toggle("on", j === cur); b.classList.toggle("done", j < cur); b.setAttribute("aria-selected", j === cur); b.firstChild.firstChild.style.width = j < cur ? "100%" : "0"; });
+  t0 = performance.now();
+}
+function loop(now) {
+  if (!paused) {
+    const k = Math.min(1, (now - t0) / DUR);
+    ticks[cur].firstChild.firstChild.style.width = (k * 100) + "%";
+    if (k >= 1) show(cur + 1, true);
+  } else t0 = now - (parseFloat(ticks[cur].firstChild.firstChild.style.width) || 0) / 100 * DUR;
+  raf = requestAnimationFrame(loop);
+}
+$("ticks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i, true); });
+$("board").addEventListener("pointerenter", () => paused = true);
+$("board").addEventListener("pointerleave", () => paused = false);
+$("board").addEventListener("focusin", () => paused = true);
+$("board").addEventListener("focusout", () => paused = false);
+$("board").addEventListener("keydown", e => { if (e.key === "ArrowRight") show(cur + 1, true); if (e.key === "ArrowLeft") show(cur - 1, true); });
+show(0, false);
+if (!reduce) raf = requestAnimationFrame(loop); else ticks.forEach(b => b.firstChild.firstChild.style.width = "0");
+
+const hdr = $("hdr");
+const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+}
+</script>
 </body>
 </html>
