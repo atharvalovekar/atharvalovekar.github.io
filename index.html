@@ -41,7 +41,7 @@ nav.top a:hover{color:var(--ink);background:var(--mist)}
 @media (max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
 .who{font-size:15px;color:var(--ink2);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 14px}
 .who span{display:inline-flex;align-items:center;gap:8px}
-.who span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.who span:first-child::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
 h1{font:600 clamp(36px,5.2vw,60px)/1.04 var(--head);letter-spacing:-.025em;margin:0 0 20px;max-width:15ch}
 .lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:56ch;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
@@ -58,7 +58,8 @@ h1{font:600 clamp(36px,5.2vw,60px)/1.04 var(--head);letter-spacing:-.025em;margi
 .board .live{display:inline-flex;align-items:center;gap:8px}
 .board .live i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.slide{min-height:292px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 0 18px}
+.slide{min-height:292px;display:flex;flex-direction:column;justify-content:center;padding:22px 0 14px}
+@media (max-width:600px){.slide{min-height:250px}}
 .slide .name{font:600 18px var(--head);display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .slide .name svg{width:22px;height:22px;color:var(--acc)}
 .slide .fig{font:600 clamp(40px,5.4vw,68px)/1.02 var(--head);letter-spacing:-.03em;margin:0 0 12px;overflow-wrap:anywhere}
@@ -156,7 +157,7 @@ footer .btn.p:hover{background:var(--panel-ink);border-color:var(--panel-ink);co
 </div></section>
 
 <div class="wrap"><div class="facts">
-  <div><b>8</b><span>projects, each with its source</span></div>
+  <div><b>8</b><span>projects, each with measured results</span></div>
   <div><b>7</b><span>you can try in a browser</span></div>
   <div><b>1</b><span>Action on the GitHub Marketplace</span></div>
   <div><b>0</b><span>sign-ups needed to try any of them</span></div>
